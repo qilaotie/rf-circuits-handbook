@@ -102,6 +102,13 @@
           <br/>• <strong>同步带（保持带）<span class="m">Δω<sub>H</sub> = K</span></strong>：环路<strong>已经锁定</strong>后，输入频率慢慢跑偏，环路能死死咬住不失锁的最大频偏范围。
           <br/>• <strong>捕捉带（快捕带）<span class="m">Δω<sub>P</sub></span></strong>：环路原本处于<strong>失锁状态</strong>，靠自己拉入同步的最大初始频偏范围。由于环路滤波器对失锁差拍信号有衰减，永远有 <strong><span class="m">Δω<sub>P</sub> ≤ Δω<sub>H</sub></span></strong>（“拉进来比拉住更难”！）。
         </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">一阶锁相环（F(s)=1）微型验证：为什么锁相环天生就是低通滤波器？</div>
+          <p style="margin:0;">令 <span class="m">F(s) = 1</span>，式 (11-1) 瞬间退化为电路课最熟悉的一阶低通网络：<span class="m">H(jω) = K / (K + jω) = 1 / (1 + jω/K)</span>！<br/>
+          它的 3 dB 截止角频率正好等于环路增益 <span class="m">K</span>：凡是慢于 <span class="m">K</span> 的频率变化（有用调频信号或慢漂移），VCO 紧紧跟住；凡是快于 <span class="m">K</span> 的高频相位抖动（噪声），直接被环路挡在门外！<br/>
+          （以上采用锁相环已处于锁定状态、鉴相误差 <span class="m">|θ<sub>e</sub>| ≪ 1 rad</span> 使 <span class="m">sin θ<sub>e</sub> ≈ θ<sub>e</sub></span> 的线性化小信号模型。）</p>
+        </div>
       `,
       source: "第 11 章核心推导 · 对应《高频电子线路》第 16 讲锁相环",
       nextId: "p11-03"
@@ -136,6 +143,12 @@
             <span class="eq-tag">(11-3)</span>
           </div>
           <p>只要改小数 <span class="m">A</span>（步进 1），就能在不损失高频工作能力的条件下实现连续的 1 步进频率合成！</p>
+        </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">硬件直觉：为什么吞脉冲双模分频必须满足 M ≥ A？</div>
+          <p style="margin:0;">计数器 <span class="m">M</span> 和吞脉冲计数器 <span class="m">A</span> 是<strong>同时从 0 开始数前置分频器吐出的脉冲</strong>的：前 <span class="m">A</span> 个脉冲里，前置分频器每吃 <span class="m">P+1</span> 个高频周期才吐 1 个脉冲；数满 <span class="m">A</span> 个后，<span class="m">A</span> 发信号把前置切回 <span class="m">÷P</span>，剩下的 <span class="m">M − A</span> 个脉冲按 <span class="m">P</span> 计满！<br/>
+          如果 <span class="m">M &lt; A</span>，主计数器 <span class="m">M</span> 还没等到 <span class="m">A</span> 数完就提前清零重启了，前置分频器永远切不回 <span class="m">÷P</span>，所以硬件上铁律要求 <strong><span class="m">M ≥ A</span></strong>（即连续分频的最小起始分频比为 <span class="m">N<sub>min</sub> = P(P−1)</span>）。</p>
         </div>
 
         <div class="checkpoint-box">

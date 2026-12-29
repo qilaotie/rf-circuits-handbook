@@ -199,6 +199,14 @@
         <div class="checkpoint-box">
           <strong>泛音晶体振荡器：</strong>石英晶片磨得太薄会碎，基频一般不超过 20–30 MHz。想直接振荡出 60 MHz 或 100 MHz，就利用晶体的<strong>奇次机械泛音（3 次、5 次）</strong>，并在外围加一个谐振在泛音频率的 LC 选频回路，把基频压死、只让泛音起振！
         </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">为什么克拉泼加一颗小电容 C₃，就能把晶体管结电容漂移压小 10 倍？</div>
+          <p style="margin:0;">把三个串联电容的倒数写出来：<span class="m">1/C<sub>Σ</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub> + 1/C<sub>3</sub></span>。<br/>
+          设 <span class="m">C<sub>1</sub> = C<sub>2</sub> = 500 pF</span>，小电容 <span class="m">C<sub>3</sub> = 25 pF</span>。算一下每一项的“话语权”：<br/>
+          • <span class="m">1/C<sub>1</sub> = 0.002</span>，<span class="m">1/C<sub>2</sub> = 0.002</span>，而 <span class="m">1/C<sub>3</sub> = <strong>0.040</strong></span>（占比高达 <strong>91%</strong>！）。<br/>
+          因此即使温度升高让并联在 <span class="m">C<sub>1</sub></span> 上的晶体管结电容漂了 <strong>5 pF</strong>（使 <span class="m">C<sub>1</sub></span> 变 505 pF），总电容 <span class="m">C<sub>Σ</sub></span> 几乎纹丝不动（变化不到 <strong>0.05%</strong>）——这就是串联电容“小电容当家作主”的直觉原理！</p>
+        </div>
       `,
       source: "第 7 章稳频演进 · 衔接第 4.8 节石英晶体特性",
       nextId: "p07-04"
@@ -273,6 +281,7 @@
             <li>在 <strong>5 MHz（基频，低于 <span class="m">f<sub>LC</sub></span>）</strong>：并联 LC 回路呈<strong>感性</strong>，此时与晶体（感性）同号，破坏“射同余异” → <strong>基频被彻底扼杀，无法起振！</strong></li>
             <li>在 <strong>15 MHz（3 次泛音，高于 <span class="m">f<sub>LC</sub></span>）</strong>：并联 LC 回路呈<strong>容性</strong>，与 <span class="m">b-e</span> 电容同号、与晶体（感性）异号，正好满足“射同余异” → <strong>精准在 15 MHz 泛音起振！</strong></li>
           </ul>
+          <p style="font-size:13px;color:#64748b;">（速记：并联 LC 选频回路的谐振频率 <span class="m">f<sub>LC</sub></span> 必须卡在 <strong><span class="m">f<sub>1</sub> &lt; f<sub>LC</sub> &lt; f<sub>3</sub></span></strong> 之间，才能做到“压基频、放三次泛音”！）</p>
         </div>
 
         <div class="sec-block">

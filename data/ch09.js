@@ -131,6 +131,14 @@
           </ul>
           <p><strong>输入电阻折算</strong>：大信号包络检波器从高频前端看进去的等效输入电阻约为 <strong><span class="m">R<sub>i</sub> ≈ R / 2</span></strong>（若考虑检波效率 <span class="m">η<sub>d</sub></span> 则为 <span class="m">R / (2η<sub>d</sub>)</span>），常作为前级中放谐振回路的负载电阻。</p>
         </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">为什么包络检波器的高频等效输入电阻正好是 R / 2？（功率守恒一步秒推）</div>
+          <p style="margin:0;">把理想检波器当作无损耗的能量转换黑盒（检波效率 <span class="m">η<sub>d</sub> = 1</span>）：<br/>
+          • <strong>输入端</strong>：高频正弦电压峰值 <span class="m">U<sub>im</sub></span> 灌入等效电阻 <span class="m">R<sub>i</sub></span> 的平均功率是 <span class="m">P<sub>i</sub> = U<sub>im</sub>² / (2 R<sub>i</sub>)</span>（峰值相量带 1/2！）；<br/>
+          • <strong>输出端</strong>：电容充到了几乎等于峰值的直流电压 <span class="m">U<sub>o</sub> ≈ U<sub>im</sub></span>，负载电阻 <span class="m">R</span> 消耗的直流功率是 <span class="m">P<sub>o</sub> = U<sub>im</sub>² / R</span>（直流无 1/2！）；<br/>
+          • 令 <span class="m">P<sub>i</sub> = P<sub>o</sub></span>：<span class="m">U<sub>im</sub>² / (2 R<sub>i</sub>) = U<sub>im</sub>² / R</span> → 立刻解出 <strong><span class="m">R<sub>i</sub> = R / 2</span></strong>！不用死背，功率守恒一行搞定。</p>
+        </div>
       `,
       source: "第 9 章包络检波 · 对应《高频电子线路》第 11 讲",
       nextId: "p09-02b"
@@ -248,6 +256,13 @@
 
         <div class="checkpoint-box">
           <strong>零中频接收机（直接变频 I/Q 架构）：</strong>干脆令 <span class="m">f<sub>L</sub> = f<sub>s</sub></span>（<span class="m">f<sub>I</sub> = 0</span>），彻底消灭镜频干扰！代价是上下边带会折叠在一起，因此必须用<strong>两路相位差 90° 的正交本振（I 路 <span class="m">cos</span>、Q 路 <span class="m">sin</span>）</strong>同时下变频，在基带靠复数运算区分正负频率；同时要注意解决直流偏移（DC offset）和偶次失真问题。
+        </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">高本振 vs 低本振的对称选择：为什么中波收音机一律选高本振？</div>
+          <p style="margin:0;">中波广播范围是 <strong>535～1605 kHz</strong>，中频 <span class="m">f<sub>I</sub> = 465 kHz</span>：<br/>
+          • <strong>若用高本振（<span class="m">f<sub>L</sub> = f<sub>s</sub> + 465</span>）</strong>：<span class="m">f<sub>L</sub></span> 范围是 <strong>1000～2070 kHz</strong>，频率覆盖比仅 <span class="m">2070/1000 = <strong>2.07 倍</strong></span>，可变电容很容易做到；<br/>
+          • <strong>若用低本振（<span class="m">f<sub>L</sub> = f<sub>s</sub> − 465</span>）</strong>：<span class="m">f<sub>L</sub></span> 范围变成 <strong>70～1140 kHz</strong>，频率覆盖比高达 <strong>16.3 倍</strong>（电容要变化 <span class="m">16.3² = 265 倍</span>，物理上根本造不出来！）。这就是几乎所有传统收音机都选高本振的硬核工程原因。</p>
         </div>
       `,
       source: "第 9 章混频干扰 · 对应《高频电子线路》第 12 讲与 2020 真题第 7 题前置",

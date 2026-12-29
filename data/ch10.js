@@ -73,6 +73,13 @@
         <div class="warn-box">
           <strong>原课件印刷勘误提醒：</strong>原课件《高频电子线路-第 14 讲》第 10 页把有效边频判据误印为 <span class="m">|J<sub>n</sub>(m<sub>f</sub>)| ≥ 1</span>（贝塞尔函数幅值本身都不超过 1！），正确判据应为 <strong><span class="m">|J<sub>n</sub>(m<sub>f</sub>)| ≥ 0.01</span></strong>（即未调载波的 1%）。
         </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">总功率守恒验证：m_f = 2.405 时载波完全消失，它的能量去哪了？</div>
+          <p style="margin:0;">查贝塞尔表：在 <span class="m">m<sub>f</sub> = 2.405</span> 处，载波 <span class="m">J<sub>0</sub> = <strong>0.000</strong></span>，但各对边频幅度为 <span class="m">|J<sub>±1</sub>| = 0.519</span>、<span class="m">|J<sub>±2</sub>| = 0.432</span>、<span class="m">|J<sub>±3</sub>| = 0.200</span>、<span class="m">|J<sub>±4</sub>| = 0.065</span>……<br/>
+          把它们的功率（平方和）全加起来：<span class="m">0² + 2×(0.519² + 0.432² + 0.200² + 0.065² + …) = <strong>1.000</strong></span>！<br/>
+          调频波是<strong>恒幅波</strong>，不管怎么调制，总发射功率一瓦不多、一瓦不少，载波只是把自己的能量 100% 搬运到了各个边频上。</p>
+        </div>
       `,
       source: "第 10 章核心推导 · 含原课件《第14讲》P10 勘误",
       nextId: "p10-03"
@@ -131,6 +138,13 @@
             </tbody>
           </table>
           <p><strong>阿姆斯特朗间接调频的绝妙配合</strong>：先用几级倍频把微小的 <span class="m">Δf<sub>m</sub></span> 猛放大到目标值，但这会把载频 <span class="m">f<sub>c</sub></span> 顶得太高——于是中间插一级<strong>下混频器</strong>把载频拽下来，而<strong>已放大的频偏 <span class="m">Δf<sub>m</sub></span> 毫发无损</strong>，接着再继续倍频！</p>
+        </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">一行相位公式看穿：为什么倍频改频偏，而混频绝不改频偏？</div>
+          <p style="margin:0;">输入调频波瞬时相位为 <span class="m">Φ(t) = ω<sub>c</sub>t + m<sub>f</sub> sin(Ωt)</span>：<br/>
+          • <strong>经过 <span class="m">N</span> 倍频器</strong>：整个相位被整体乘以 <span class="m">N</span> → <span class="m">N·Φ(t) = (Nω<sub>c</sub>)t + (N m<sub>f</sub>) sin(Ωt)</span>，求导得载频和频偏<strong>双双乘 <span class="m">N</span></strong>；<br/>
+          • <strong>经过固定本振混频器</strong>：只把相位减去 <span class="m">ω<sub>L</sub>t</span> → <span class="m">(ω<sub>c</sub> − ω<sub>L</sub>)t + m<sub>f</sub> sin(Ωt)</span>，调制项 <span class="m">m<sub>f</sub> sin(Ωt)</span> 纹丝不动，所以频偏<strong>绝对不变</strong>！</p>
         </div>
 
         <div class="sec-block">

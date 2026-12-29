@@ -94,6 +94,14 @@
         <div class="checkpoint-box">
           <strong>反直觉释疑：真空根本不吸收电磁波，为什么频率越高 <span class="m">L<sub>fs</sub></span> 越大？</strong>并不是高频波在真空中“衰减得快”，而是公式默认接收天线增益 <span class="m">G<sub>r</sub></span> 固定——按 <span class="m">A<sub>er</sub> = G<sub>r</sub>λ²/(4π)</span>，频率越高波长越短，<strong>同样增益的接收天线物理尺寸（有效口径面积）按 <span class="m">λ²</span> 缩小</strong>，自然截获的能量就更少！
         </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">工程心算捷径：距离翻倍、频率翻倍，各多亏多少 dB？</div>
+          <p style="margin:0;">盯着式 (12-2) 里的 <span class="m">20 lg f</span> 和 <span class="m">20 lg d</span>：<br/>
+          • <strong>通信距离 <span class="m">d</span> 翻 1 倍</strong>（比如 1 km → 2 km）：<span class="m">20 lg 2 ≈ <strong>+6 dB</strong></span>（接收功率跌为 1/4，反平方律！）；<br/>
+          • <strong>载波频率 <span class="m">f</span> 翻 1 倍</strong>（比如 Wi-Fi 2.4 GHz → 5 GHz）：损耗多出约 <strong>+6.4 dB</strong>——这就是为什么家里 5 GHz Wi-Fi 覆盖距离明显不如 2.4 GHz Wi-Fi 的物理原因！<br/>
+          （以上采用自由空间无遮挡、无大气雨衰与无地面多径反射的理想远场传输模型。）</p>
+        </div>
       `,
       source: "第 12 章核心推导 · 无线通信链路预算基石",
       nextId: "p12-02b"

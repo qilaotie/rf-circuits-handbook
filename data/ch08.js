@@ -85,6 +85,14 @@
             <span class="eq-tag">(8-2)</span>
           </div>
         </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">为什么三阶交调是“最致命的贴脸干扰”？（具体频率演示）</div>
+          <p style="margin:0;">假设你的 4G 手机正在接收 <strong>900 MHz</strong>，旁边基站同时发射两个邻道强信号 <span class="m">f<sub>1</sub> = 901 MHz</span> 与 <span class="m">f<sub>2</sub> = 902 MHz</span>：<br/>
+          • <strong>二阶交调</strong>：<span class="m">f<sub>2</sub> − f<sub>1</sub> = 1 MHz</span>，<span class="m">f<sub>1</sub> + f<sub>2</sub> = 1803 MHz</span> → 离 900 MHz 十万八千里，前端滤波器随手一滤就没了；<br/>
+          • <strong>三阶交调</strong>：<span class="m">2 f<sub>1</sub> − f<sub>2</sub> = 1802 − 902 = <strong>900 MHz</strong></span>！直接一箭扎进你的有用信道正中央，滤波器彻底无能为力！这就是为何射频芯片必须死盯 IIP3。<br/>
+          （以上采用弱非线性泰勒幂级数展开模型，且假定电路尚未进入强压缩饱和区。）</p>
+        </div>
       `,
       source: "第 8 章非线性分析 · 对应高频非线性电路与互调指标",
       nextId: "p08-03"
@@ -124,6 +132,12 @@
 
         <div class="warn-box">
           <strong>原课件印刷勘误提醒：</strong>原课件《高频电子线路-第 12 讲》第 16 页将中频电流表达式误印为 <span class="m">g<sub>c</sub> I<sub>I</sub> cos(ω<sub>I</sub> t)</span>，正确应为 <strong><span class="m">g<sub>c</sub> U<sub>s</sub> cos(ω<sub>I</sub> t)</span></strong>（跨导乘以输入射频电压才得输出中频电流，量纲 <span class="m">S × V = A</span>）。
+        </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">为什么四个二极管构成的环形混频器等价于“乘以 ±1 理想方波”？</div>
+          <p style="margin:0;">强本振 <span class="m">u<sub>L</sub></span> 在正半周把上/下直通两只二极管导通（射频信号<strong>正着送出</strong>，相当于乘 <strong>+1</strong>）；在负半周把交叉两只二极管导通（射频信号<strong>反相送出</strong>，相当于乘 <strong>−1</strong>）！<br/>
+          对称 ±1 方波的傅里叶展开里<strong>不含直流项、不含偶次谐波</strong>（只有 <span class="m">cos ω<sub>L</sub>t, cos 3ω<sub>L</sub>t…</span>），因此乘以射频 <span class="m">u<sub>s</sub></span> 后，天然不会出现 <span class="m">u<sub>s</sub></span> 直接漏过（无直流项），而本振本身因变压器中心抽头对称抵消也完全消失！</p>
         </div>
       `,
       source: "第 8 章核心电路 · 含原课件《第12讲》P16 勘误",

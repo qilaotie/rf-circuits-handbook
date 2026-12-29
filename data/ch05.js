@@ -80,7 +80,16 @@
             S<sub>21</sub> = <span class="frac"><span class="num">b<sub>2</sub></span><span class="den">a<sub>1</sub></span></span>|<sub>a<sub>2</sub>=0</sub>（正向传输增益）
             <span class="eq-tag">(5-1)</span>
           </div>
-          <p><strong>常用分贝指标</strong>：回波损耗 <span class="m">RL = −20 lg|S<sub>11</sub>|</span>（越大说明反射越小）；正向功率增益 <span class="m">G = 20 lg|S<sub>21</sub>|</span>（无源器件为负值，取正号称插入损耗 <span class="m">IL = −20 lg|S<sub>21</sub>|</span>）。无耗互易网络还满足 <span class="m">|S<sub>11</sub>|² + |S<sub>21</sub>|² = 1</span>（能量守恒）与 <span class="m">S<sub>12</sub> = S<sub>21</sub></span>。</p>
+          <p><strong>逐项拆解与功率含义</strong>：因为 <span class="m">|a<sub>1</sub>|²/2</span> 正好等于入射功率，所以 <strong><span class="m">|S<sub>11</sub>|²</span> 是反射功率占比</strong>，<strong><span class="m">|S<sub>21</sub>|²</span> 是正向传输功率增益</strong>！</p>
+        </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">微型数值演示：看懂芯片手册里 “S₁₁ = −10 dB，S₂₁ = +20 dB” 到底意味着什么</div>
+          <p style="margin:0;">假设你往这颗低噪放（LNA）的输入端送入 <strong>1 mW（0 dBm）</strong>射频信号：<br/>
+          • <strong>看 <span class="m">S<sub>11</sub> = −10 dB</span></strong>：<span class="m">|S<sub>11</sub>|² = 10<sup>−10/10</sup> = 0.10</span> → 输入端有 <strong>10%（0.1 mW）</strong>被反射弹回，其余 <strong>90%（0.9 mW）</strong>顺利进入芯片（回波损耗 RL = 10 dB）；<br/>
+          • <strong>看 <span class="m">S<sub>21</sub> = +20 dB</span></strong>：<span class="m">|S<sub>21</sub>|² = 10<sup>20/10</sup> = 100</span> → 输出端送出 <strong>100 mW（+20 dBm）</strong>放大后的信号；<br/>
+          • <strong>若是无源滤波器（如 <span class="m">S<sub>21</sub> = −3 dB</span>）</strong>：<span class="m">|S<sub>21</sub>|² = 0.50</span> → 功率丢掉一半（插入损耗 IL = 3 dB）。若是理想无耗互易器件，还必满足能量守恒 <strong><span class="m">|S<sub>11</sub>|² + |S<sub>21</sub>|² = 1</span></strong>。<br/>
+          （以上采用线性时不变、端口参考阻抗均为 50 Ω 且输出接匹配负载的 S 参数模型。）</p>
         </div>
       `,
       source: "第 5 章网络参数 · 对应 Lecture 6–7 S 参数与功率增益",
@@ -230,9 +239,17 @@
         </div>
 
         <div class="warn-box">
-          <strong>原课件勘误与计算铁律：</strong>
+          <strong>原课件印刷勘误与计算铁律：</strong>
           <br/>① <strong>课件勘误</strong>：原课程 PPT《第 2 章》第 55 页把最后一项分母误印为 <span class="m">K<sub>PmN</sub></span>，正确应为乘到前一级 <strong><span class="m">K<sub>P(N−1)</sub></span></strong>（最后一级自己的增益不影响总噪声系数！）。
           <br/>② <strong>计算铁律</strong>：代入式 (5-6) 时，所有 <span class="m">N<sub>Fi</sub></span> 和 <span class="m">K<sub>Pi</sub></span> <strong>必须全部换成线性倍数（真值）</strong>，绝对不能直接把 dB 数塞进加法公式！算完总 <span class="m">N<sub>F总</sub></span> 后再统一取 <span class="m">10 lg</span> 转回 dB。
+        </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">一眼看穿权重的微型数字：好放大器（NF=2, G=100）配烂混频器（NF=10）</div>
+          <p style="margin:0;">注意这里直接用线性倍数算，感受一下第一级增益的统治力：<br/>
+          • <strong>正确顺序（LNA 在前，混频在后）</strong>：<span class="m">N<sub>F总</sub> = 2 + (10 − 1) / 100 = 2 + 0.09 = <strong>2.09</strong></span>（烂混频器几乎被彻底屏蔽！）；<br/>
+          • <strong>装反顺序（假设混频无损耗 G=1 在前，LNA 在后）</strong>：<span class="m">N<sub>F总</sub> = 10 + (2 − 1) / 1 = <strong>11.0</strong></span>（整机噪声暴涨 5 倍多！）。<br/>
+          （以上采用各级端口均实现阻抗匹配、且噪声源彼此统计不相关的级联模型。）</p>
         </div>
       `,
       source: "第 5 章核心推导 · 含原课件《第2章》P55 印刷错误勘误",

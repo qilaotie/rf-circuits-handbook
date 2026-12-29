@@ -67,6 +67,14 @@
           </div>
           <p>代入验证：<span class="m">n = 2</span> 时总带宽缩为单级的 <strong>0.644 倍</strong>；<span class="m">n = 3</span> 时缩为 <strong>0.510 倍</strong>；与此同时，矩形系数显著改善（选择性更好）。</p>
         </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">为什么级联越多，通频带反而越窄？（用 0.707² = 0.50 一秒看懂）</div>
+          <p style="margin:0;">假设单级放大器在偏离中心频率 <span class="m">±100 kHz</span> 处，电压幅度刚好降到峰值的 <strong>0.707 倍</strong>（单级带宽 200 kHz）。现在把<strong>两级</strong>完全一样的放大器串在一起：<br/>
+          • 在 <span class="m">±100 kHz</span> 处，经过两级衰减后幅度变成 <strong><span class="m">0.707 × 0.707 = 0.50 倍</span></strong>——早就跌破 0.707 门槛了！<br/>
+          • 想要总幅度刚好等于 0.707，每一级只能跌到 <strong><span class="m">√0.707 ≈ 0.841</span></strong>，这必然发生在离中心更近的位置（<span class="m">±64.4 kHz</span>），所以总带宽从 200 kHz 缩窄到了 <strong>128.8 kHz</strong>！<br/>
+          （以上采用各级完全相同、且级间无相互失谐牵引的理想单调谐放大器模型。）</p>
+        </div>
       `,
       source: "第 6 章小信号放大 · 对应《高频电子线路》第 3 章",
       nextId: "p06-02b"
@@ -215,6 +223,19 @@
             </tbody>
           </table>
           <p><strong>动态调整因果链（高频必考）</strong>：增大负载电阻 <span class="m">R<sub>p</sub></span> → 输出电压振幅 <span class="m">U<sub>cm</sub> = I<sub>c1m</sub> R<sub>p</sub></span> 增大 → 最低电压 <span class="m">u<sub>ce,min</sub> = V<sub>CC</sub> − U<sub>cm</sub></span> 降低 → 功放从<strong>欠压 → 临界 → 过压</strong>演变！增大 <span class="m">V<sub>CC</sub></span> 则反向（过压 → 临界 → 欠压）。</p>
+        </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">四大参数变化如何推动工作状态？（一张因果表彻底不背）</div>
+          <table class="rf-table" style="margin:6px 0 0;">
+            <thead><tr><th>调大哪个参数？</th><th>直接推高了谁？</th><th>工作状态往哪边走？</th></tr></thead>
+            <tbody>
+              <tr><td>增大负载电阻 <strong><span class="m">R<sub>p</sub></span></strong></td><td><span class="m">U<sub>cm</sub> = I<sub>c1m</sub> R<sub>p</sub></span> 变大 → <span class="m">u<sub>ce,min</sub></span> 变低</td><td>欠压 → 临界 → <strong>过压</strong></td></tr>
+              <tr><td>增大输入激励 <strong><span class="m">U<sub>bm</sub></span></strong></td><td>脉冲 <span class="m">i<sub>cmax</sub></span> 变大 → <span class="m">U<sub>cm</sub></span> 变大</td><td>欠压 → 临界 → <strong>过压</strong></td></tr>
+              <tr><td>增大电源电压 <strong><span class="m">V<sub>CC</sub></span></strong></td><td>临界线离电源更远 → <span class="m">u<sub>ce,min</sub></span> 变高</td><td>过压 → 临界 → <strong>欠压</strong></td></tr>
+              <tr><td>把反偏压 <strong><span class="m">|V<sub>BB</sub>|</span></strong> 调得更负</td><td>导通角 <span class="m">θ</span> 变小 → <span class="m">I<sub>c1m</sub></span> 变小</td><td>过压 → 临界 → <strong>欠压</strong></td></tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="sec-block">
