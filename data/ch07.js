@@ -20,6 +20,13 @@
             <li><strong>稳定条件（抗扰动）</strong>：振幅稍大时环路增益必须自动变小（<span class="m">∂|T|/∂U &lt; 0</span>）；频率稍偏高时相移必须变负（<span class="m">∂φ<sub>T</sub>/∂ω &lt; 0</span>），把系统拉回平衡点！</li>
           </ol>
         </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">数字直觉：1 μV 热噪声如何“滚雪球”又自动“踩刹车”？</div>
+          <p style="margin:0;">上电瞬间，电阻热噪声在谐振频率上提供 <strong>1 μV</strong> 种子信号。假设小信号环路增益 <span class="m">|T| = 1.5</span>：<br/>
+          • 绕环路 <strong>10 圈</strong>：<span class="m">1 μV × 1.5<sup>10</sup> ≈ 58 μV</span>；绕 <strong>35 圈</strong>：暴涨到 <strong>1.46 V</strong>！（在 10 MHz 下 35 个周期只花了 <strong>3.5 微秒</strong>！）<br/>
+          • 振幅冲到 1.5 V 后，晶体管逼近截止/饱和区，平均放大倍数自动掉回 <strong><span class="m">|T| = 1.000</span></strong>，滚雪球瞬间停住，此后就永远稳定输出等幅正弦波！既不需要外部输入，也不会无限放大烧毁。</p>
+        </div>
       `,
       source: "第 7 章导读 · 对应《高频电子线路》第 5 章振荡器原理",
       nextId: "p07-02"
@@ -95,6 +102,21 @@
             <li><strong>相位正反馈条件</strong>：共射管本身反相 180°，因此反馈网络从 <span class="m">c-e</span> 到 <span class="m">b-e</span> 也必须再反相 180°！从图 7-1 看，流过 <span class="m">X<sub>1</sub></span> 和 <span class="m">X<sub>2</sub></span> 的谐振环流方向相反（以 <span class="m">e</span> 为公共参考点，一进一出），所以只要 <strong><span class="m">X<sub>1</sub></span> 与 <span class="m">X<sub>2</sub></span> 性质相同</strong>（同为电容或同为电感），电压 <span class="m">U<sub>be</sub></span> 与 <span class="m">U<sub>ce</sub></span> 就天然反相 180°！再结合 <span class="m">X<sub>1</sub>+X<sub>2</sub>+X<sub>3</sub>=0</span>，剩下的 <strong><span class="m">X<sub>3</sub></span> 必然与它们性质相反</strong>！</li>
           </ol>
           <p>这就是<strong>“射同余异”</strong>（与发射极 e 相连的两个电抗同性质，另一个电抗异性质）的完整物理来源！做交流通路判别题时，<strong>第一步永远是画交流等效电路</strong>（电源、旁路/耦合大电容全视为交流短路，RFC 视为交流开路），再检查 <span class="m">be、ce、cb</span> 三个电抗性质即可秒判！</p>
+        </div>
+
+        <div class="sec-block">
+          <h3>电容三点式 vs 电感三点式：完全对偶对比</h3>
+          <table class="rf-table">
+            <thead><tr><th>对比维度</th><th>电容三点式（考毕兹 Colpitts）</th><th>电感三点式（哈特莱 Hartley）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>发射极两支路 <span class="m">X<sub>1</sub>, X<sub>2</sub></span></strong></td><td>两只电容 <span class="m">C<sub>1</sub>, C<sub>2</sub></span></td><td>两段电感 <span class="m">L<sub>1</sub>, L<sub>2</sub></span>（常带互感 <span class="m">M</span>）</td></tr>
+              <tr><td><strong>集-基支路 <span class="m">X<sub>3</sub></span></strong></td><td>电感 <span class="m">L</span></td><td>电容 <span class="m">C</span></td></tr>
+              <tr><td><strong>反馈系数 <span class="m">F = U<sub>be</sub>/U<sub>ce</sub></span></strong></td><td><span class="m">C<sub>2</sub> / C<sub>1</sub></span>（与电容反比）</td><td><span class="m">(L<sub>1</sub>+M) / (L<sub>2</sub>+M)</span>（与电感正比）</td></tr>
+              <tr><td><strong>输出波形纯度</strong></td><td><strong>好</strong>（电容对高次谐波容抗小，相当于旁路滤除）</td><td>较差（电感对高次谐波感抗大，反馈强）</td></tr>
+              <tr><td><strong>调频方便性</strong></td><td>改变单电容会同时改反馈比</td><td><strong>好</strong>（调 <span class="m">C</span> 不影响反馈系数）</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:13px;color:#64748b;">（以上采用忽略晶体管内部相移的理想低频/中频三端等效电抗模型。）</p>
         </div>
       `,
       source: "第 7 章核心推导 · 对应《高频电子线路》第 5 章三点式振荡器",

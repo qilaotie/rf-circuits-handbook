@@ -41,6 +41,14 @@
           </table>
           <p><strong>答案揭晓</strong>：广播系统是“一台发射机配几千万台收音机”。AM 故意在发射端多花点电费保住载波（保证 <span class="m">m<sub>a</sub> ≤ 1</span> 不发生包络相交），换来几千万台收音机只需用一颗二极管就能解调！而点对点短波/军用通信更看重功率和频谱，因此采用 SSB。</p>
         </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">一笔发射功率账单：100 W 载波的 AM 电台，真正用来传语音的功率有多少？</div>
+          <p style="margin:0;">AM 总发射功率 <span class="m">P<sub>总</sub> = P<sub>c</sub> (1 + m<sub>a</sub>²/2)</span>，设载波功率 <span class="m">P<sub>c</sub> = 100 W</span>：<br/>
+          • <strong>满调幅（<span class="m">m<sub>a</sub> = 1.0</span>）</strong>：总功率 <strong>150 W</strong>，其中载波白占 100 W，上、下边带各仅 25 W（有用边带只占 33.3%）；<br/>
+          • <strong>正常说话音量（<span class="m">m<sub>a</sub> = 0.3</span>）</strong>：总功率 <strong>104.5 W</strong>，上下边带加起来只有 <strong>4.5 W</strong>（95.7% 的电费都烧在不含信息的载波上了！）。<br/>
+          这就是为什么远距离短波通信和舰船电台拼命省电改用 <strong>SSB（100% 功率全在单边带）</strong>。</p>
+        </div>
       `,
       source: "第 9 章调幅体制 · 对应《高频电子线路》第 9–10 讲",
       nextId: "p09-01b"

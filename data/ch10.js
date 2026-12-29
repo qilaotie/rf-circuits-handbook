@@ -33,6 +33,14 @@
           </table>
           <p><strong>抗噪本质</strong>：因为信息藏在过零点疏密里，接收端鉴频前可以先加一级<strong>限幅器</strong>，把叠加在振幅上的雷电脉冲噪声一刀切平！代价是需要更宽的射频带宽（用带宽换信噪比）。</p>
         </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">高频必考微型对质：把调制音频频率 F 从 1 kHz 翻倍到 2 kHz（振幅不变），FM 与 PM 谁变了？</div>
+          <p style="margin:0;">假设原本 <span class="m">F = 1 kHz</span> 时，FM 和 PM 的最大频偏都是 <strong>10 kHz</strong>、调制指数都是 <strong>10</strong>。现在只把音频频率翻倍到 <strong>2 kHz</strong>：<br/>
+          • <strong>FM（调频）</strong>：最大频偏 <span class="m">Δf<sub>m</sub></span> 只认音频振幅 → <strong>保持 10 kHz 不变</strong>；但 <span class="m">m<sub>f</sub> = Δf<sub>m</sub>/F</span> → <strong>减半为 5</strong>！<br/>
+          • <strong>PM（调相）</strong>：最大相偏 <span class="m">m<sub>p</sub></span> 只认音频振幅 → <strong>保持 10 不变</strong>；但 <span class="m">Δf<sub>m</sub> = m<sub>p</sub>·F</span> → <strong>翻倍暴涨到 20 kHz</strong>！<br/>
+          （这一组数字彻底杜绝 FM/PM 概念混淆；以上基于单音正弦理想调角模型。）</p>
+        </div>
       `,
       source: "第 10 章导读 · 对应《高频电子线路》第 13–14 讲",
       nextId: "p10-02"

@@ -181,6 +181,15 @@
         <div class="warn-box">
           <strong>原课件印刷勘误提醒：</strong>原课件《第 3 章》第 28 页式 (3-18) 中 <span class="m">α<sub>1</sub>(θ)</span> 分母多印了一个多余的 <span class="m">cosθ</span>，正确分母应严格为 <strong><span class="m">π(1 − cosθ)</span></strong>（可用 <span class="m">θ = 90°</span> 代入验算：<span class="m">α<sub>1</sub>(90°) = (π/2)/π = 0.500</span>，正好是半波整流余弦脉冲的基波系数！）。
         </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">一笔发热账单：同样输出 10 W 射频功率，甲类 vs 乙类 vs 丙类各烧掉多少瓦？</div>
+          <p style="margin:0;">假设理想利用系数 <span class="m">ξ = 0.9</span>，为了向天线稳定送出 <strong>10 W</strong> 有用射频功率：<br/>
+          • <strong>甲类（<span class="m">θ = 180°</span>，<span class="m">η<sub>c</sub> = 45%</span>）</strong>：电源需供 <strong>22.2 W</strong>，管子白烧 <strong>12.2 W</strong>（发热量比输出功率还大！）；<br/>
+          • <strong>乙类（<span class="m">θ = 90°</span>，<span class="m">η<sub>c</sub> = 70.7%</span>）</strong>：电源需供 <strong>14.1 W</strong>，管子只烧 <strong>4.1 W</strong>；<br/>
+          • <strong>丙类（<span class="m">θ = 70°</span>，<span class="m">η<sub>c</sub> = 77.6%</span>）</strong>：电源只需 <strong>12.9 W</strong>，管子仅烧 <strong>2.9 W</strong>（发热量砍掉 76%！）。<br/>
+          （以上采用理想折线化晶体管转移特性与高 Q 并联谐振负载模型，高次谐波电压视为零。）</p>
+        </div>
       `,
       source: "第 6 章核心推导 · 含原课件《第3章》P28 式(3-18) 勘误",
       nextId: "p06-04"

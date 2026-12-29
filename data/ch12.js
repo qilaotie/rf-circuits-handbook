@@ -20,6 +20,14 @@
             <li><strong>极化匹配</strong>：电场矢量的振动方向（线极化：水平/垂直；圆极化：左旋/右旋）。发射水平极化、接收垂直极化时，理论上<strong>完全收不到信号</strong>（极化隔离）！圆极化天线（如卫星导航 GPS）可避免载体翻滚导致的极化失配。</li>
           </ul>
         </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">手电筒直觉：10 W 灯泡套上反光碗，看懂“10 dBi 天线增益”</div>
+          <p style="margin:0;">一颗 <strong>10 W</strong> 裸灯泡往四面八方均匀发光（相当于 0 dBi 各向同性点源天线）。给它套上一个聚光反光碗（增益 <strong>10 dBi = 10 倍</strong>）：<br/>
+          • 灯泡总发光功率<strong>仍然是 10 W</strong>（无源天线绝不创造能量！）；<br/>
+          • 但正前方光束里的亮度相当于一颗 <strong>100 W 裸灯泡</strong>（等效全向辐射功率 <strong>EIRP = P<sub>t</sub> + G<sub>t</sub> = 40 dBm + 10 dBi = 50 dBm</strong>），代价是侧面和背面几乎变黑！<br/>
+          （以上采用自由空间远场、无多径遮挡与极化完全匹配的理想天线模型。）</p>
+        </div>
       `,
       source: "第 12 章天线基础 · 对应射频无线传输核心概念",
       nextId: "p12-01b"

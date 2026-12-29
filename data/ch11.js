@@ -65,6 +65,13 @@
             </tbody>
           </table>
         </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">跑道追赶直觉：为什么 AFC 永远留有频差，而 PLL 却能做到“零频差”？</div>
+          <p style="margin:0;">把参考信号和本振想象成跑道上的两辆车（车速 = 频率，车距 = 相位差）：<br/>
+          • <strong>AFC 盯着“速度差”踩油门</strong>：一旦后车追到和前车速度完全相等（频差 = 0），油门立刻松成 0，后车马上又慢下来——所以它必须永远比前车<strong>慢一点点</strong>（留着恒定残余频差）才能维持油门！<br/>
+          • <strong>PLL 盯着“车距（相位差）”踩油门</strong>：只要后车比前车<strong>落后固定半个身位</strong>（固定小相差），油门就能一直稳稳踩着，于是两车可以以<strong>完全严格相等的速度（零频差！）</strong>并排狂奔！这就是 VCO 天然积分器 <span class="m">K<sub>o</sub>/s</span> 带来的神技。</p>
+        </div>
       `,
       source: "第 11 章导读 · 对应《高频电子线路》第 16–17 讲反馈控制",
       nextId: "p11-02"

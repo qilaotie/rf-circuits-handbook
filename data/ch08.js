@@ -24,6 +24,13 @@
             <li><strong>时变参量 / 模拟开关（大信号本振控制小信号跨导）</strong>：用一个很强的本振信号 <span class="m">u<sub>L</sub></span> 周期性地开关二极管或晶体管，使电路对微弱射频信号的跨导变成随时间周期变化的 <strong><span class="m">g(t)</span></strong>——这就是现代混频器、调制器最干净的实现方式！</li>
           </ul>
         </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">逐项拆解微型例子：1 kHz 与 100 kHz 分别送进“线性电阻”与“平方器件 i = u²”</div>
+          <p style="margin:0;">设输入 <span class="m">u = cos(2π·1k·t) + cos(2π·100k·t)</span>：<br/>
+          • <strong>送进线性电阻（<span class="m">i = u/R</span>）</strong>：输出永远只有 <strong>1 kHz</strong> 和 <strong>100 kHz</strong>，频谱一动不动；<br/>
+          • <strong>送进平方器件（<span class="m">i = u²</span>）</strong>：展开 <span class="m">(cos A + cos B)² = cos²A + cos²B + 2 cos A cos B</span> → 除了直流、2 kHz、200 kHz 外，交叉项 <span class="m">2 cos A cos B</span> 凭空变出了 <strong>99 kHz（下边频）</strong> 和 <strong>101 kHz（上边频）</strong>！这就是频谱搬移的数学源头。</p>
+        </div>
       `,
       source: "第 8 章导读 · 对应《高频电子线路》第 6–8 章频谱搬移基础",
       nextId: "p08-02"

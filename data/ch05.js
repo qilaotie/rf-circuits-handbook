@@ -114,6 +114,13 @@
           <p><strong>因果一目了然</strong>：电阻 <span class="m">R</span> 在分子和分母里精确约掉了！只要热平衡温度 <span class="m">T</span> 和带宽 <span class="m">B</span> 相同，任何纯电阻向外辐射的极限热噪声功率都严格等于 <span class="m">kTB</span>（在标准室温 <span class="m">T<sub>0</sub> = 290 K</span> 下，每 1 Hz 带宽的噪声底是 <span class="m">kT<sub>0</sub> = 4.00×10<sup>−21</sup> W/Hz = −174 dBm/Hz</span>，这是全射频界最重要的黄金基准数字！）。</p>
         </div>
 
+        <div class="micro-box">
+          <div class="micro-box-title">反直觉微型对质：1 Ω 电阻 vs 1 MΩ 电阻（室温 290 K，带宽 1 Hz）</div>
+          <p style="margin:0;">• <strong>1 Ω 电阻</strong>：开路噪声有效值电压仅 <strong>0.126 nV</strong>，接 1 Ω 匹配负载得功率 <span class="m">(0.063 nV)² / 1 Ω = <strong>4.00×10<sup>−21</sup> W</strong></span>；<br/>
+          • <strong>1 MΩ 电阻</strong>：开路噪声有效值电压暴涨 1000 倍到 <strong>126 nV</strong>，但接 1 MΩ 匹配负载后功率 <span class="m">(63 nV)² / 10<sup>6</sup> Ω = <strong>4.00×10<sup>−21</sup> W</strong></span>——一模一样！<br/>
+          （以上采用处于热平衡、且频率远低于量子截止频率 <span class="m">kT/h ≈ 6 THz</span> 的理想纯阻热噪声模型。）</p>
+        </div>
+
         <div class="checkpoint-box">
           <strong>等效噪声带宽 <span class="m">B<sub>n</sub></span> 是什么？</strong>实际滤波器的幅频曲线不是理想方框。把实际功率传输曲线 <span class="m">|H(f)|²</span> 下的总面积，等效折算成一个与峰值等高（<span class="m">|H(f<sub>0</sub>)|²</span>）的矩形，该矩形的宽度就是等效噪声带宽 <span class="m">B<sub>n</sub></span>。对单调谐 LC 回路，<span class="m">B<sub>n</sub> = (π/2) B<sub>0.7</sub> ≈ 1.57 B<sub>0.7</sub></span>。
         </div>
@@ -155,6 +162,11 @@
 
         <div class="warn-box">
           <strong>严格条件提醒：</strong>只有当无源衰减器/电缆的物理温度恰好等于标准室温 <strong><span class="m">T<sub>p</sub> = T<sub>0</sub> = 290 K</span></strong> 时，式 (5-5) 才退化为最常用的简洁结论 <strong><span class="m">N<sub>F</sub> = L</span></strong>（用分贝表示即 <span class="m">NF(dB) = L(dB)</span>，衰减 3 dB 噪声系数就恶化 3 dB）。若器件工作在高温或低温环境（<span class="m">T<sub>p</sub> ≠ 290 K</span>），必须回到通用式 (5-5)！
+        </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">热力学直觉：为什么无源电缆绝不可能“只衰减信号而不产噪声”？</div>
+          <p style="margin:0;">把一根 290 K 的衰减电缆两端分别接上 290 K 的 50 Ω 电阻并封进绝热箱。左侧电阻送来的 <span class="m">kT<sub>0</sub>B</span> 被电缆吃掉了一半（3 dB），如果电缆自己不补发同样的一半热噪声 <span class="m">0.5 kT<sub>0</sub>B</span> 出去，右侧电阻就会净散热变冷、电缆自己净吸热变烫——这公然违背<strong>热力学第二定律</strong>！所以有损耗就必然伴生热噪声，这就是“衰减倍数 = 噪声系数”的底层物理原因。</p>
         </div>
       `,
       source: "第 5 章核心推导 · 明确无源衰减器 N_F = L 的温度前提",
