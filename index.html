@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>射频通信电路：从物理机制到真题实战 · 交互自学手册</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部全局导航栏 -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="btn-toggle-sidebar" title="展开/收起侧栏目录" aria-label="展开或收起目录">
+        ☰
+      </button>
+      <span class="brand-title" id="nav-brand" data-view="cover">射频通信电路</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-crumb" id="nav-crumb">封面导览</span>
+    </div>
+    <nav class="topbar-nav" aria-label="全局导航">
+      <button class="nav-link" data-view="toc">目录</button>
+      <button class="nav-link" data-view="exams">题目</button>
+      <button class="nav-link" data-view="synthesis">串讲</button>
+      <button class="nav-link" data-view="chapters">按章</button>
+      <span class="nav-divider">|</span>
+      <button class="nav-link nav-sub" id="btn-goto-ch-start" title="跳到本章章首">章首</button>
+      <button class="nav-link nav-sub" id="btn-goto-ch-recon" title="跳到本章重建推导图">推导图</button>
+      <span class="nav-divider">|</span>
+      <button class="nav-link nav-print" id="btn-print" title="打印当前页或导出 PDF">打印PDF</button>
+      <span class="page-badge" id="page-badge">封面</span>
+    </nav>
+  </header>
+
+  <!-- 主体布局：可折叠左侧目录 + 右侧阅读区 -->
+  <div class="layout" id="layout">
+    <aside class="sidebar" id="sidebar" aria-label="章节大纲">
+      <div class="sidebar-header">
+        <span>全书脉络</span>
+        <button class="sidebar-close" id="btn-close-sidebar" aria-label="关闭侧栏">×</button>
+      </div>
+      <div class="sidebar-search-wrap">
+        <input type="text" id="sidebar-search" class="sidebar-search" placeholder="搜索问题、概念或例题..." />
+      </div>
+      <div class="sidebar-tree" id="sidebar-tree"></div>
+    </aside>
+
+    <main class="main-stage" id="main-stage">
+      <article class="page-card" id="page-card">
+        <!-- 由 app.js 动态渲染当前页面 -->
+      </article>
+
+      <!-- 底部翻页条 -->
+      <footer class="pager-bar" id="pager-bar">
+        <button class="pager-btn" id="btn-prev">← 上一页</button>
+        <div class="pager-center">
+          <span id="pager-info">第 1 / 1 页</span>
+          <span class="pager-hint">（支持键盘 ← / → 翻页）</span>
+        </div>
+        <button class="pager-btn pager-btn-primary" id="btn-next">下一页 →</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 离线数据模块（纯 JS 脚本引入，支持 file:// 双击直接打开，无跨域限制） -->
+  <script>
+    window.RF_BOOK = {
+      meta: {},
+      chapters: [],
+      pages: [],
+      exams: [],
+      syntheses: []
+    };
+  </script>
+  <script src="data/catalog.js"></script>
+  <script src="data/ch01.js"></script>
+  <script src="data/ch02.js"></script>
+  <script src="data/ch03.js"></script>
+  <script src="data/ch04.js"></script>
+  <script src="data/ch05.js"></script>
+  <script src="data/ch06.js"></script>
+  <script src="data/ch07.js"></script>
+  <script src="data/ch08.js"></script>
+  <script src="data/ch09.js"></script>
+  <script src="data/ch10.js"></script>
+  <script src="data/ch11.js"></script>
+  <script src="data/ch12.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
