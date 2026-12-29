@@ -72,52 +72,114 @@
       chapterTitle: "第 4 章 谐振回路与抽头变换",
       type: "concept",
       typeLabel: "核心机制",
-      title: "4.2 串联谐振 vs 并联谐振：电抗抵消后，回路为何呈现完全相反的脾气？",
-      question: "同样是 ω₀L = 1/(ω₀C)，为什么串联谐振时阻抗最小（近似短路），而并联谐振时阻抗反而最大（近似开路）？",
+      title: "4.2 串联谐振：电压相量如何反相抵消？1 V 输入为何能在电感上变出 50 V？",
+      question: "同样是 ω₀L = 1/(ω₀C)，为什么串联谐振时电感和电容并非没有电压，反而各自顶着比电源高出 Q 倍的高压，却丝毫不违反 KVL 和能量守恒？",
       diagram: `
-        <svg viewBox="0 0 740 190" xmlns="http://www.w3.org/2000/svg">
-          <!-- 左：串联谐振 -->
-          <rect x="16" y="14" width="340" height="162" rx="8" fill="#ffffff" stroke="#dce6e3"/>
-          <text x="186" y="36" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="700">串联谐振：Z(ω) = r + j(ωL − 1/ωC)</text>
-          <!-- 阻抗曲线 V 型 -->
-          <line x1="48" y1="136" x2="326" y2="136" stroke="#94a3b8" stroke-width="1.2"/>
-          <path d="M 58 54 C 120 68, 156 124, 186 124 C 216 124, 252 68, 316 54" fill="none" stroke="#0f766e" stroke-width="2.6"/>
-          <circle cx="186" cy="124" r="4" fill="#c2410c"/>
-          <text x="186" y="152" text-anchor="middle" font-size="11.5" fill="#c2410c" font-weight="700">ω₀ 处 |Z| 最小 = r（电流最大）</text>
-          <text x="92" y="102" font-size="11" fill="#475569">容性</text>
-          <text x="262" y="102" font-size="11" fill="#475569">感性</text>
+        <svg viewBox="0 0 740 195" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-p4t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+            </marker>
+            <marker id="arr-p4o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+            </marker>
+          </defs>
+          <!-- 左：串联谐振电压相量图 -->
+          <rect x="16" y="14" width="338" height="168" rx="8" fill="#ffffff" stroke="#0f766e"/>
+          <text x="185" y="34" text-anchor="middle" font-size="12.5" fill="#0f766e" font-weight="700">串联谐振电压相量图（U_L 与 U_C 相差 180° 抵消）</text>
+          <!-- 基准电流 I 与 U_R -->
+          <line x1="150" y1="104" x2="295" y2="104" stroke="#0f766e" stroke-width="2.6" marker-end="url(#arr-p4t)"/>
+          <text x="232" y="96" text-anchor="middle" font-size="11.5" fill="#0f766e" font-weight="700">U̇ = U̇_R = R İ（同相）</text>
+          <!-- U_L 向上 90° -->
+          <line x1="150" y1="104" x2="150" y2="46" stroke="#c2410c" stroke-width="2.8" marker-end="url(#arr-p4o)"/>
+          <text x="138" y="64" text-anchor="end" font-size="11.5" fill="#c2410c" font-weight="700">U̇_L = +jQU</text>
+          <text x="138" y="79" text-anchor="end" font-size="10.5" fill="#64748b">超前 90°</text>
+          <!-- U_C 向下 90° -->
+          <line x1="150" y1="104" x2="150" y2="162" stroke="#c2410c" stroke-width="2.8" marker-end="url(#arr-p4o)"/>
+          <text x="138" y="146" text-anchor="end" font-size="11.5" fill="#c2410c" font-weight="700">U̇_C = −jQU</text>
+          <text x="138" y="161" text-anchor="end" font-size="10.5" fill="#64748b">滞后 90°</text>
+          <text x="238" y="156" text-anchor="middle" font-size="11.5" fill="#115e59" font-weight="700">U̇_L + U̇_C = 0</text>
 
-          <!-- 右：并联谐振 -->
-          <rect x="382" y="14" width="340" height="162" rx="8" fill="#ffffff" stroke="#0f766e"/>
-          <text x="552" y="36" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="700">并联谐振：Y(ω) = G₀ + j(ωC − 1/ωL)</text>
-          <!-- 阻抗曲线 钟型 -->
-          <line x1="414" y1="136" x2="692" y2="136" stroke="#94a3b8" stroke-width="1.2"/>
-          <path d="M 424 128 C 484 126, 522 52, 552 52 C 582 52, 620 126, 682 128" fill="none" stroke="#c2410c" stroke-width="2.6"/>
-          <circle cx="552" cy="52" r="4" fill="#0f766e"/>
-          <text x="552" y="152" text-anchor="middle" font-size="11.5" fill="#0f766e" font-weight="700">ω₀ 处 |Z| 最大 = R_p（电压最大）</text>
-          <text x="456" y="102" font-size="11" fill="#475569">感性 (ω&lt;ω₀)</text>
-          <text x="612" y="102" font-size="11" fill="#475569">容性 (ω&gt;ω₀)</text>
+          <!-- 右：串联阻抗 V 型曲线 vs 电流峰形曲线 -->
+          <rect x="374" y="14" width="350" height="168" rx="8" fill="#ffffff" stroke="#dce6e3"/>
+          <text x="549" y="34" text-anchor="middle" font-size="12.5" fill="#115e59" font-weight="700">串联选频：阻抗呈谷形 |Z|，电流呈峰形 |I|</text>
+          <line x1="404" y1="146" x2="696" y2="146" stroke="#94a3b8" stroke-width="1.2"/>
+          <!-- 阻抗谷形 -->
+          <path d="M 416 54 C 480 68, 518 128, 549 128 C 580 128, 618 68, 684 54" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,3"/>
+          <!-- 电流峰形 -->
+          <path d="M 416 138 C 480 134, 520 52, 549 52 C 578 52, 618 134, 684 138" fill="none" stroke="#0f766e" stroke-width="2.8"/>
+          <circle cx="549" cy="52" r="4" fill="#c2410c"/>
+          <text x="549" y="164" text-anchor="middle" font-size="11.5" fill="#0f766e" font-weight="700">f₀ 处 |Z| 最小 = R → |I| 最大 = U/R</text>
+          <text x="454" y="96" font-size="11" fill="#64748b">容性 (f&lt;f₀)</text>
+          <text x="614" y="96" font-size="11" fill="#64748b">感性 (f&gt;f₀)</text>
         </svg>
       `,
-      diagramCaption: "图 4-2 串联与并联谐振的阻抗幅频特性与电抗性质恰好对偶；高频放大器最常用并联谐振回路作集电极负载。",
+      diagramCaption: "图 4-2A 串联谐振（电压谐振）：电感与电容电压幅值均放大为 Q 倍，但相位正好相反 180°，对外表现为纯电阻 R。",
       body: `
         <div class="sec-block">
-          <h3>物理本质：能量在 L 和 C 之间内部互换，不再向外部索取无功电流</h3>
-          <p>在并联 RLC 回路中，当外部电流源频率恰好等于 <span class="m">ω<sub>0</sub> = 1/√(LC)</span> 时，电感支路电流与电容支路电流大小相等、相位正好相反（相差 180°）——它们俩在回路内部闭环互相倒腾磁场能和电场能，从外部端口看进去，两支路无功电流完全抵消！</p>
-          <p>因此外部电流源只能往损耗电导 <span class="m">G<sub>0</sub> = 1/R<sub>p</sub></span> 里灌电流，端口呈现<strong>最大纯电阻 <span class="m">R<sub>p</sub></span></strong>，从而在 <span class="m">f<sub>0</sub></span> 处激发出最高的输出电压。</p>
+          <h3>从串联阻抗出发：虚部归零，相量反相抵消</h3>
+          <p>将理想电阻 <span class="m">R</span>、电感 <span class="m">L</span>、电容 <span class="m">C</span> 串联并由恒压源驱动，三者流过相同电流 <span class="m">İ</span>，总阻抗为：</p>
+          <div class="math-block">
+            Z = R + j ( ωL − <span class="frac"><span class="num">1</span><span class="den">ωC</span></span> )
+            &nbsp;&nbsp;⇒&nbsp;&nbsp;
+            谐振时 ω<sub>0</sub>L = <span class="frac"><span class="num">1</span><span class="den">ω<sub>0</sub>C</span></span>，&nbsp; Z = R，&nbsp; I<sub>max</sub> = <span class="frac"><span class="num">U</span><span class="den">R</span></span>
+          </div>
+          <p>此时电感电压 <span class="m">U̇<sub>L</sub> = jω<sub>0</sub>L İ</span> 超前电流 90°，电容电压 <span class="m">U̇<sub>C</sub> = −j/(ω<sub>0</sub>C) İ</span> 滞后电流 90°，两者相位正好相差 180°。所以 <strong><span class="m">U̇<sub>L</sub> + U̇<sub>C</sub> = 0</span></strong>，总电压全落在电阻上 <span class="m">U̇ = U̇<sub>R</sub></span>。</p>
+        </div>
+
+        <div class="micro-box">
+          <div class="micro-box-title">反直觉微型例子：串联谐振的“电压放大”现象（为什么又称电压谐振）</div>
+          <p style="margin:0;">定义串联品质因数 <span class="m">Q = ω<sub>0</sub>L / R = 1 / (ω<sub>0</sub>CR)</span>。谐振时电感与电容两端的电压幅值为 <span class="m">U<sub>L</sub> = U<sub>C</sub> = I<sub>max</sub> · ω<sub>0</sub>L = (U/R)·ω<sub>0</sub>L = <strong>Q · U</strong></span>！<br/>
+          代入简单数字：若输入电压只有 <strong>1 V</strong>，而回路 <span class="m">Q = 50</span>，那么谐振瞬间：电阻电压 <strong>1 V</strong>，而电感和电容两端竟各有 <strong>50 V</strong>！<br/>
+          • <strong>不违反 KVL</strong>：这两个 50 V 相位相差 180°，相量相加恰好抵消为 0；<br/>
+          • <strong>不违反能量守恒</strong>：功率没有被放大，只是电磁能量在电感磁场与电容电场之间高频反复互换，外部电源只负责补充电阻 <span class="m">R</span> 消耗的那一点点热损耗。</p>
+        </div>
+      `,
+      source: "第 4 章核心机制 · 串联谐振（理想 RLC 集中损耗模型）",
+      nextId: "p04-02b"
+    },
+    {
+      id: "p04-02b",
+      chapterId: "ch04",
+      chapterNum: 4,
+      chapterTitle: "第 4 章 谐振回路与抽头变换",
+      type: "concept",
+      typeLabel: "对偶统一",
+      title: "4.2B 串并联谐振的完全对偶：懂一个，就能现场推出另一个",
+      question: "不需要把串联谐振和并联谐振当成两套独立的知识去死背——从阻抗 Z 与导纳 Y 的对偶关系出发，怎么一张表把它们彻底打通？",
+      body: `
+        <div class="sec-block">
+          <h3>对偶核心：串联看阻抗 Z，并联看导纳 Y，谐振都是虚部归零</h3>
+          <div class="math-block">
+            串联：Z = R + j ( ωL − <span class="frac"><span class="num">1</span><span class="den">ωC</span></span> )
+            &nbsp;&nbsp;&nbsp;&nbsp;⟷&nbsp;&nbsp;&nbsp;&nbsp;
+            并联：Y = <span class="frac"><span class="num">1</span><span class="den">R<sub>p</sub></span></span> + j ( ωC − <span class="frac"><span class="num">1</span><span class="den">ωL</span></span> )
+          </div>
+          <table class="rf-table">
+            <thead><tr><th>对比维度</th><th>串联谐振（电压谐振）</th><th>并联谐振（电流谐振）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>相互抵消的物理量</strong></td><td>电感与电容的<strong>电压相量</strong>（<span class="m">U̇<sub>L</sub>+U̇<sub>C</sub>=0</span>）</td><td>电感与电容的<strong>电流相量</strong>（<span class="m">İ<sub>L</sub>+İ<sub>C</sub>=0</span>）</td></tr>
+              <tr><td><strong>谐振时阻抗 / 导纳</strong></td><td>阻抗最小（<span class="m">R</span>），导纳最大</td><td>导纳最小（<span class="m">1/R<sub>p</sub></span>），<strong>阻抗最大（<span class="m">R<sub>p</sub></span>）</strong></td></tr>
+              <tr><td><strong>低于 / 高于 <span class="m">f<sub>0</sub></span> 性质</strong></td><td>低于呈<strong>容性</strong>，高于呈<strong>感性</strong></td><td>低于呈<strong>感性</strong>，高于呈<strong>容性</strong></td></tr>
+              <tr><td><strong>典型驱动与选频</strong></td><td>恒压源驱动，取电流（或 <span class="m">R</span> 压降）</td><td>恒流源驱动（晶体管集电极），取端电压</td></tr>
+              <tr><td><strong>内部放大现象</strong></td><td><strong>电压放大</strong>：<span class="m">U<sub>L</sub> = U<sub>C</sub> = Q U</span></td><td><strong>电流放大</strong>：<span class="m">I<sub>L</sub> = I<sub>C</sub> = Q I</span></td></tr>
+              <tr><td><strong>品质因数 <span class="m">Q</span> 公式</strong></td><td><span class="m">Q = ω<sub>0</sub>L / R</span>（串联 <span class="m">R</span> 越大，<span class="m">Q</span> 越小）</td><td><span class="m">Q = R<sub>p</sub> / (ω<sub>0</sub>L)</span>（并联 <span class="m">R<sub>p</sub></span> 越大，<span class="m">Q</span> 越大）</td></tr>
+              <tr><td><strong>通频带 <span class="m">B<sub>0.7</sub></span></strong></td><td><span class="m">f<sub>0</sub> / Q</span></td><td><span class="m">f<sub>0</sub> / Q</span></td></tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="sec-block">
-          <h3>高频线圈损耗串联转并联：为什么 <span class="m">R<sub>p</sub> = Q<sub>0</sub>² r = Q<sub>0</sub> ω<sub>0</sub> L</span>？</h3>
-          <p>真实电感线圈总带有微小的串联铜损电阻 <span class="m">r</span>。利用第 3 章 3.7 节的串并联等效公式（式 3-1）：在 <span class="m">Q<sub>0</sub> = ω<sub>0</sub>L / r ≫ 1</span>（高 Q 条件）下，把串联的 <span class="m">r</span> 等效折算成并联谐振电阻 <span class="m">R<sub>p</sub></span>：</p>
+          <h3>真实线圈的串并转换：为什么 <span class="m">R<sub>p</sub> = Q<sub>0</sub>² r = Q<sub>0</sub> ω<sub>0</sub> L</span>？</h3>
+          <p>真实高频电感线圈带有微小串联铜损电阻 <span class="m">r</span>。直接套用第 3 章 3.7 节的串并联等效公式（式 3-1）：在 <span class="m">Q<sub>0</sub> = ω<sub>0</sub>L / r ≫ 1</span>（高 Q 条件）下，串联 <span class="m">r</span> 折算为并联谐振电阻：</p>
           <div class="math-block">
             R<sub>p</sub> = r (1 + Q<sub>0</sub>²) ≈ Q<sub>0</sub>² r = Q<sub>0</sub> ω<sub>0</sub> L = <span class="frac"><span class="num">Q<sub>0</sub></span><span class="den">ω<sub>0</sub> C</span></span> = <span class="frac"><span class="num">L</span><span class="den">r C</span></span>
             <span class="eq-tag">(4-1)</span>
           </div>
-          <p>看，这不是一个需要死背的新公式，它正是第 3 章 <strong><span class="m">R<sub>p</sub> = R<sub>s</sub>(1+Q²)</span></strong> 在高 Q 下的直接推论！</p>
+          <p style="font-size:13px;color:#64748b;">（以上均基于理想电感、电容与集中等效损耗电阻的 RLC 模型。）</p>
         </div>
       `,
-      source: "第 4 章核心机制 · 衔接第 3 章串并联等效",
+      source: "第 4 章对偶统一 · 用阻抗/导纳对偶把串并联谐振合二为一",
       nextId: "p04-03"
     },
     {
